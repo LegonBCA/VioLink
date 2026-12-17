@@ -5,14 +5,14 @@ using System.Reflection;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
-[assembly: AssemblyVersion("1.0.5.0")]
-[assembly: AssemblyFileVersion("1.0.5.0")]
+[assembly: AssemblyVersion("1.0.6.0")]
+[assembly: AssemblyFileVersion("1.0.6.0")]
 [assembly: AssemblyProduct("VioLink")]
 [assembly: AssemblyTitle("VioLink · Bluetooth")]
 
 namespace VioLink {
     static class Shared {
-        public const string Version = "1.0.5";
+        public const string Version = "1.0.6";
         public static readonly string Exe = Assembly.GetExecutingAssembly().Location;
         public static readonly string Local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
         public static readonly string Home = Path.Combine(Local,"VioLink");
