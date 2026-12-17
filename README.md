@@ -1,8 +1,8 @@
-# VioLink 1.0.5
+# VioLink 1.0.6
 
 Gestor Bluetooth para Windows 10 y 11 de 64 bits. Permite buscar, vincular y administrar accesorios desde una ventana o desde la bandeja del sistema. La interfaz está en español.
 
-La versión 1.0.5 muestra el nivel aproximado y el estado de carga del DualSense conectado por Bluetooth. También distingue las imágenes de Switch Pro, Xbox, DualSense, DualShock 4 y Joy-Con. También puedes elegir una foto para cada accesorio.
+La versión 1.0.6 corrige el ajuste de la ventana maximizada para que el contenido inferior quede dentro del área visible sobre la barra de tareas. También muestra el nivel aproximado y el estado de carga del DualSense conectado por Bluetooth. Distingue las imágenes de Switch Pro, Xbox, DualSense, DualShock 4 y Joy-Con. También puedes elegir una foto para cada accesorio.
 
 ![VioLink con un Switch Pro seleccionado junto a mandos de PlayStation y Xbox](docs/switch-pro.png)
 
