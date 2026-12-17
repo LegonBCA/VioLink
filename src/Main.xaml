@@ -1,0 +1,200 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+ Title="VioLink" Width="1120" Height="710" MinWidth="865" MinHeight="572" WindowStartupLocation="CenterScreen"
+ Background="#100C20" Foreground="White" WindowStyle="None" ResizeMode="CanResize" FontFamily="Segoe UI"
+ FontSize="15" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+ <shell:WindowChrome.WindowChrome>
+  <shell:WindowChrome CaptionHeight="0" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/>
+ </shell:WindowChrome.WindowChrome>
+ <Window.Resources>
+  <Style TargetType="Button">
+   <Setter Property="Cursor" Value="Hand"/><Setter Property="Foreground" Value="#F9F7FF"/>
+   <Setter Property="Background" Value="Transparent"/><Setter Property="BorderBrush" Value="Transparent"/>
+   <Setter Property="BorderThickness" Value="1"/><Setter Property="Padding" Value="10,6"/>
+   <Setter Property="HorizontalContentAlignment" Value="Center"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="Button">
+      <Grid>
+       <Border x:Name="frame" CornerRadius="11" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
+        <ContentPresenter VerticalAlignment="{TemplateBinding VerticalContentAlignment}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" RecognizesAccessKey="False"/>
+       </Border>
+       <Border x:Name="light" Background="White" Opacity="0" CornerRadius="11" IsHitTestVisible="False"/>
+      </Grid>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="light" Property="Opacity" Value=".095"/></Trigger>
+       <Trigger Property="IsPressed" Value="True"><Setter TargetName="light" Property="Opacity" Value=".18"/></Trigger>
+       <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="frame" Property="BorderBrush" Value="#E0CAFF"/></Trigger>
+       <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".48"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style x:Key="icon" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+   <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/><Setter Property="FontSize" Value="18"/>
+   <Setter Property="Width" Value="40"/><Setter Property="Height" Value="40"/><Setter Property="Padding" Value="0"/>
+  </Style>
+  <Style TargetType="ScrollBar">
+   <Setter Property="Width" Value="7"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar">
+    <Track x:Name="PART_Track" IsDirectionReversed="True">
+     <Track.DecreaseRepeatButton><RepeatButton Command="ScrollBar.PageUpCommand" Opacity="0"/></Track.DecreaseRepeatButton>
+     <Track.Thumb><Thumb><Thumb.Template><ControlTemplate TargetType="Thumb"><Border Background="#67588A" CornerRadius="3" Margin="2,0,0,0"/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
+     <Track.IncreaseRepeatButton><RepeatButton Command="ScrollBar.PageDownCommand" Opacity="0"/></Track.IncreaseRepeatButton>
+    </Track>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="CheckBox">
+   <Setter Property="Foreground" Value="White"/><Setter Property="Margin" Value="0,9"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="CheckBox">
+    <DockPanel Background="Transparent">
+     <Border x:Name="rail" DockPanel.Dock="Right" Width="44" Height="24" Background="#564D69" CornerRadius="12" Margin="14,0,0,0">
+      <Ellipse x:Name="pin" Width="16" Height="16" Fill="White" HorizontalAlignment="Left" Margin="4,0"/>
+     </Border>
+     <ContentPresenter VerticalAlignment="Center"/>
+    </DockPanel>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsChecked" Value="True"><Setter TargetName="rail" Property="Background" Value="#975AFF"/><Setter TargetName="pin" Property="HorizontalAlignment" Value="Right"/></Trigger>
+     <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="rail" Property="BorderBrush" Value="White"/><Setter TargetName="rail" Property="BorderThickness" Value="1"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+ </Window.Resources>
+ <Border BorderBrush="#45365D" BorderThickness="1" x:Name="outer">
+  <Grid x:Name="root">
+   <Grid.Background>
+    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+     <GradientStop Color="#17102B"/><GradientStop Color="#20143E" Offset=".55"/><GradientStop Color="#100A21" Offset="1"/>
+    </LinearGradientBrush>
+   </Grid.Background>
+   <Grid.RowDefinitions><RowDefinition Height="76"/><RowDefinition/></Grid.RowDefinitions>
+   <Grid Grid.Row="1">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="30*" MinWidth="281" MaxWidth="390"/><ColumnDefinition Width="70*"/></Grid.ColumnDefinitions>
+    <Border Background="#8B0B0818" BorderBrush="#21D2BFFF" BorderThickness="0,0,1,0">
+     <Grid Margin="22,26,22,22">
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+      <DockPanel Margin="3,0,0,20">
+       <Button x:Name="refresh" DockPanel.Dock="Right" Style="{StaticResource icon}" Content="&#xE72C;" Foreground="#C6B9DF" FontSize="16" Width="32" Height="32" ToolTip="Actualizar dispositivos (F5)"/>
+       <TextBlock Text="Mis dispositivos" FontSize="21" FontWeight="SemiBold" VerticalAlignment="Center"/>
+      </DockPanel>
+      <Button x:Name="add" Grid.Row="1" Height="46" FontWeight="SemiBold" BorderBrush="#8171D8" Background="#304F2F99">
+       <StackPanel Orientation="Horizontal"><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE710;" Margin="0,0,10,0" VerticalAlignment="Center"/>
+        <TextBlock Text="Añadir dispositivo"/></StackPanel>
+      </Button>
+      <ScrollViewer Grid.Row="2" Margin="0,20,-8,10" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+       <StackPanel x:Name="devices" Margin="0,0,8,0"/>
+      </ScrollViewer>
+      <Border Grid.Row="3" BorderBrush="#25D2BFFF" BorderThickness="0,1,0,0" Padding="4,17,0,1">
+       <TextBlock x:Name="counter" Text="Buscando dispositivos…" Foreground="#B2A6CE" FontSize="13"/>
+      </Border>
+     </Grid>
+    </Border>
+    <Grid Grid.Column="1" ClipToBounds="True">
+     <Grid.Background>
+      <RadialGradientBrush Center=".53,.33" GradientOrigin=".53,.33" RadiusX=".68" RadiusY=".66">
+       <GradientStop Color="#7544CF"/><GradientStop Color="#442084" Offset=".42"/><GradientStop Color="#27144D" Offset=".72"/><GradientStop Color="#160F2D" Offset="1"/>
+      </RadialGradientBrush>
+     </Grid.Background>
+     <Viewbox Stretch="Fill" IsHitTestVisible="False"><Canvas Width="820" Height="660" x:Name="lines"/></Viewbox>
+     <Grid x:Name="details">
+      <Grid.RowDefinitions><RowDefinition Height="66"/><RowDefinition/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+      <DockPanel Margin="30,11,25,0">
+       <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+        <Button Style="{StaticResource icon}" x:Name="star" Content="&#xE734;" ToolTip="Favorito"/>
+        <Button Style="{StaticResource icon}" x:Name="more" Content="&#xE712;" ToolTip="Opciones del dispositivo"/>
+       </StackPanel>
+       <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+        <TextBlock x:Name="categoryIcon" FontFamily="Segoe MDL2 Assets" FontSize="19" Foreground="#E2D5FF" VerticalAlignment="Center" Margin="0,0,10,0"/>
+        <TextBlock x:Name="category" Foreground="#EDDEFF" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center"/>
+       </StackPanel>
+      </DockPanel>
+      <Grid Grid.Row="1" Margin="28,4,28,0" MaxWidth="690" MaxHeight="505">
+       <Ellipse Height="49" Width="340" VerticalAlignment="Bottom" Margin="0,0,0,0">
+        <Ellipse.Fill><RadialGradientBrush><GradientStop Color="#A50A031D"/><GradientStop Color="#000C0419" Offset="1"/></RadialGradientBrush></Ellipse.Fill>
+       </Ellipse>
+       <Image x:Name="hero" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" Margin="20,6,20,27"/>
+       <TextBlock x:Name="symbol" FontFamily="Segoe MDL2 Assets" FontSize="140" Foreground="#F3EEFF" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+      </Grid>
+      <StackPanel Grid.Row="2" Margin="32,1,32,0">
+       <TextBlock x:Name="title" FontWeight="SemiBold" FontSize="31" TextAlignment="Center" TextTrimming="CharacterEllipsis"/>
+       <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,9,0,0">
+        <Ellipse x:Name="led" Height="8" Width="8" Fill="#ACA0C1" Margin="0,2,8,0"/>
+        <TextBlock x:Name="linkStatus" Foreground="#DCD1EE" FontSize="15"/>
+        <TextBlock x:Name="protocol" Foreground="#BAAED2" FontSize="15"/>
+        <TextBlock x:Name="battery" Foreground="#E4D7FC" FontSize="15"/>
+       </StackPanel>
+      </StackPanel>
+      <Grid Grid.Row="3" Margin="24,24,24,25" MaxWidth="506">
+       <Button x:Name="toggle" Background="#662F2050" BorderBrush="#598C74B9" Padding="21,14" HorizontalContentAlignment="Stretch">
+        <DockPanel>
+         <Border x:Name="switchTrack" DockPanel.Dock="Right" Width="62" Height="34" CornerRadius="17" Background="#584D70" Margin="16,0,0,0">
+          <Ellipse x:Name="knob" Width="24" Height="24" Fill="White" Margin="5,0,0,0" HorizontalAlignment="Left"/>
+         </Border>
+         <StackPanel VerticalAlignment="Center">
+          <TextBlock Text="Conexión" FontWeight="SemiBold" FontSize="17"/>
+          <TextBlock x:Name="hint" Foreground="#CDC0E3" FontSize="13" TextWrapping="Wrap" Margin="0,3,0,0"/>
+         </StackPanel>
+        </DockPanel>
+       </Button>
+      </Grid>
+     </Grid>
+     <StackPanel x:Name="empty" VerticalAlignment="Center" HorizontalAlignment="Center" Visibility="Collapsed" MaxWidth="425" Margin="25">
+      <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE702;" FontSize="84" HorizontalAlignment="Center" Margin="0,0,0,26"/>
+      <TextBlock x:Name="emptyTitle" FontSize="28" TextAlignment="Center" FontWeight="SemiBold" TextWrapping="Wrap"/>
+      <TextBlock x:Name="emptyInfo" Foreground="#E5DBF8" TextWrapping="Wrap" FontSize="16" TextAlignment="Center" Margin="0,12,0,24"/>
+      <Button x:Name="emptyAction" Content="Buscar dispositivos" Background="#814AE3" Padding="22,12" HorizontalAlignment="Center"/>
+     </StackPanel>
+    </Grid>
+   </Grid>
+   <Border Background="#130E23" BorderBrush="#28C8B9F8" BorderThickness="0,0,0,1" x:Name="header">
+    <DockPanel Margin="26,0,12,0">
+     <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+      <Button x:Name="power" Padding="10,8" ToolTip="Bluetooth del PC">
+       <StackPanel Orientation="Horizontal">
+        <TextBlock Text="&#xE702;" FontFamily="Segoe MDL2 Assets" FontSize="17" VerticalAlignment="Center" Foreground="#C4A2FF" Margin="0,0,8,0"/>
+        <TextBlock Text="Bluetooth" FontWeight="SemiBold" VerticalAlignment="Center"/>
+        <Border x:Name="radioTrack" Width="44" Height="24" Background="#695884" CornerRadius="12" Margin="13,0,0,0">
+         <Ellipse x:Name="radioPin" Width="16" Height="16" Fill="White" HorizontalAlignment="Left" Margin="4,0"/>
+        </Border>
+       </StackPanel>
+      </Button>
+      <Button Style="{StaticResource icon}" x:Name="settings" Content="&#xE713;" Margin="9,0,14,0" ToolTip="Ajustes"/>
+      <Border Height="25" Width="1" Background="#3ADFD3FF" Margin="0,0,12,0"/>
+      <Button Style="{StaticResource icon}" x:Name="minimize" FontSize="12" Content="&#xE921;" ToolTip="Minimizar"/>
+      <Button Style="{StaticResource icon}" x:Name="maximize" FontSize="12" Content="&#xE922;" ToolTip="Maximizar"/>
+      <Button Style="{StaticResource icon}" x:Name="close" FontSize="13" Content="&#xE8BB;" ToolTip="Cerrar"/>
+     </StackPanel>
+     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" IsHitTestVisible="False">
+      <Viewbox Height="32" Width="38"><Canvas Width="183" Height="158">
+       <Path Data="M 0,22 L 50,22 93,104 117,58 165,58 111,158 74,158 Z" Fill="#B78AFF"/>
+       <Ellipse Canvas.Left="135" Width="48" Height="48" Fill="White"/>
+      </Canvas></Viewbox>
+      <TextBlock Text="VioLink" FontWeight="SemiBold" FontSize="26" Margin="11,0,0,2"/>
+     </StackPanel>
+    </DockPanel>
+   </Border>
+   <Grid Grid.Row="1" x:Name="shade" Background="#96070412" Visibility="Collapsed">
+    <Border x:Name="sheet" Width="433" HorizontalAlignment="Right" Background="#211736" BorderBrush="#59427A" BorderThickness="1,0,0,0" Padding="30,25,26,22">
+     <Grid>
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+      <DockPanel Margin="0,0,0,19">
+       <Button DockPanel.Dock="Right" Style="{StaticResource icon}" x:Name="back" Content="&#xE8BB;" ToolTip="Cerrar panel"/>
+       <TextBlock x:Name="sheetTitle" FontSize="23" FontWeight="SemiBold" VerticalAlignment="Center"/>
+      </DockPanel>
+      <ScrollViewer Grid.Row="1" x:Name="scroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+       <StackPanel x:Name="form" Margin="0,0,9,0"/>
+      </ScrollViewer>
+     </Grid>
+    </Border>
+   </Grid>
+   <Border Grid.Row="1" x:Name="toast" Visibility="Collapsed" Background="#FF372654" BorderBrush="#9371C6" BorderThickness="1" CornerRadius="13" Padding="18,12,8,12" HorizontalAlignment="Center" VerticalAlignment="Top" MaxWidth="595" Margin="16,12" AutomationProperties.LiveSetting="Polite">
+    <DockPanel>
+     <Button Style="{StaticResource icon}" x:Name="dismiss" Width="32" Height="32" FontSize="13" Content="&#xE8BB;" ToolTip="Descartar" DockPanel.Dock="Right" Margin="12,0,0,0"/>
+     <TextBlock x:Name="message" TextWrapping="Wrap" VerticalAlignment="Center"/>
+    </DockPanel>
+   </Border>
+  </Grid>
+ </Border>
+</Window>

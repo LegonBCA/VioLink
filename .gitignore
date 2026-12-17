@@ -1,0 +1,16 @@
+/build/
+/out/
+*.log
+*.user
+*.suo
+*.pdb
+*.wixpdb
+*.wixobj
+*.msi
+*.exe
+*.zip
+.vs/
+.vscode/
+settings.xml
+Thumbs.db
+Desktop.ini

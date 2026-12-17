@@ -1,0 +1,33 @@
+name: Windows
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  desktop:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probar controles y estados simulados
+        shell: pwsh
+        run: ./build.ps1 -Test
+      - name: Compilar y empaquetar
+        shell: pwsh
+        run: ./build.ps1
+      - name: Calcular SHA-256
+        shell: pwsh
+        run: |
+          Get-FileHash build/VioLink.exe, build/VioLink-Setup.exe |
+            ForEach-Object { "$($_.Hash)  $(Split-Path -Leaf $_.Path)" } |
+            Set-Content -Encoding ascii build/SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VioLink-Windows-x64
+          path: |
+            build/VioLink-Setup.exe
+            build/VioLink.exe
+            build/SHA256SUMS.txt
+          if-no-files-found: error

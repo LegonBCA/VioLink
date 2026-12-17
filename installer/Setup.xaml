@@ -1,0 +1,28 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="VioLink  •  Instalación" WindowStartupLocation="CenterScreen" ResizeMode="NoResize" Width="570" Height="430" FontFamily="Segoe UI" Foreground="White">
+ <Window.Background><RadialGradientBrush Center=".95,0" GradientOrigin=".95,0" RadiusX=".89" RadiusY=".94"><GradientStop Color="#6533AB"/><GradientStop Offset="1" Color="#160F29"/></RadialGradientBrush></Window.Background>
+ <Window.Resources>
+  <Style TargetType="Button">
+   <Setter Property="Padding" Value="23,12"/><Setter Property="Foreground" Value="White"/><Setter Property="Background" Value="#3D3056"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="FontSize" Value="15"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border x:Name="btn" Background="{TemplateBinding Background}" CornerRadius="9" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+   <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="btn" Property="Opacity" Value=".85"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter TargetName="btn" Property="Opacity" Value=".48"/></Trigger></ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+ </Window.Resources>
+ <Grid Margin="36,30">
+  <StackPanel>
+   <StackPanel Orientation="Horizontal">
+    <Viewbox Height="31" Width="37"><Canvas Width="183" Height="158"><Path Data="M 0,22 L 50,22 93,104 117,58 165,58 111,158 74,158 Z" Fill="#C79DFF"/><Ellipse Canvas.Left="135" Width="48" Height="48" Fill="White"/></Canvas></Viewbox>
+    <TextBlock Text="VioLink" FontSize="24" FontWeight="SemiBold" Margin="10,0,0,1"/>
+   </StackPanel>
+   <TextBlock x:Name="title" Text="Instalar VioLink" FontSize="28" FontWeight="SemiBold" Margin="0,22,0,8"/>
+   <TextBlock x:Name="status" Text="Gestiona tus accesorios Bluetooth desde un solo lugar. La aplicación se instalará para tu cuenta de Windows." FontSize="15" Foreground="#E1D4F9" TextWrapping="Wrap" MinHeight="52"/>
+   <TextBlock x:Name="target" TextWrapping="Wrap" FontSize="13" Foreground="#CCB2FF" Margin="0,12,0,19"/>
+   <CheckBox x:Name="desktop" Foreground="White" VerticalContentAlignment="Center" FontSize="15" Content="Crear un acceso directo en el escritorio" IsChecked="True"/>
+  </StackPanel>
+  <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" HorizontalAlignment="Right">
+   <Button x:Name="cancel" Content="Cancelar" Margin="0,0,10,0"/>
+   <Button x:Name="install" Content="Instalar" Background="#8049E8" IsDefault="True"/>
+  </StackPanel>
+ </Grid>
+</Window>

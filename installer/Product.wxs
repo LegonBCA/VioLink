@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+ <?ifdef Isolated ?>
+  <?define Product="VioLink_Package_Test"?><?define Menu="TESTMENU"?><?define Desk="TESTDESK"?><?define Startup="TESTSTARTUP"?>
+  <?define Upgrade="CC6448AC-9C80-4262-84BD-26B34DC395BD"?>
+ <?else?>
+  <?define Product="VioLink"?><?define Menu="ProgramMenuFolder"?><?define Desk="DesktopFolder"?><?define Startup="StartupFolder"?>
+  <?define Upgrade="C583EAB4-2146-4870-A106-4336987C299D"?>
+ <?endif?>
+ <Product Id="*" Name="$(var.Product)" Manufacturer="VioLink" Language="1033" Version="$(var.Version)" UpgradeCode="$(var.Upgrade)">
+  <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser" InstallPrivileges="limited" Platform="x64" Description="VioLink Bluetooth"/>
+  <MajorUpgrade AllowSameVersionUpgrades="yes" DowngradeErrorMessage="Ya hay una version mas reciente de VioLink."/>
+  <MediaTemplate EmbedCab="yes"/>
+  <Property Id="ARPNOMODIFY" Value="1"/>
+  <Icon Id="App.ico" SourceFile="assets\VioLink.ico"/>
+  <Property Id="ARPPRODUCTICON" Value="App.ico"/>
+  <Condition Message="Necesitas Windows 10 u 11 de 64 bits.">Installed OR (VersionNT64 AND WindowsBuild &gt;= 9200)</Condition>
+  <Directory Id="TARGETDIR" Name="SourceDir">
+   <Directory Id="LocalAppDataFolder">
+    <Directory Id="UserPrograms" Name="Programs">
+     <Directory Id="INSTALLDIR" Name="$(var.Product)">
+      <Component Id="App" Guid="$(var.AppGuid)" Win64="yes">
+       <File Id="AppFile" Name="VioLink.exe" Source="$(var.Output)\VioLink.exe" />
+       <RegistryValue Root="HKCU" Key="Software\$(var.Product)" Name="Version" Value="$(var.Version)" Type="string" KeyPath="yes"/>
+       <RemoveFile Id="RemoveStartup" Name="$(var.Product).lnk" Directory="$(var.Startup)" On="uninstall"/>
+       <RemoveFolder Id="CleanRoot" On="uninstall"/>
+      </Component>
+     </Directory>
+    </Directory>
+   </Directory>
+   <Directory Id="$(var.Startup)"/>
+   <Directory Id="$(var.Menu)">
+    <Component Id="StartShortcut" Guid="$(var.MenuGuid)" Win64="yes">
+     <Shortcut Id="StartLink" Name="$(var.Product)" Target="[INSTALLDIR]VioLink.exe" WorkingDirectory="INSTALLDIR" Icon="App.ico"/>
+     <RegistryValue Root="HKCU" Key="Software\$(var.Product)" Name="Menu" Value="1" Type="integer" KeyPath="yes"/>
+    </Component>
+   </Directory>
+   <Directory Id="$(var.Desk)">
+    <Component Id="DesktopShortcut" Guid="$(var.DeskGuid)" Win64="yes">
+     <Condition>CREATE_DESKTOP = "1"</Condition>
+     <Shortcut Id="DesktopLink" Name="$(var.Product)" Target="[INSTALLDIR]VioLink.exe" WorkingDirectory="INSTALLDIR" Icon="App.ico"/>
+     <RegistryValue Root="HKCU" Key="Software\$(var.Product)" Name="Desktop" Value="1" Type="integer" KeyPath="yes"/>
+    </Component>
+   </Directory>
+  </Directory>
+  <Feature Id="Complete" Title="VioLink" Level="1">
+   <ComponentRef Id="App"/><ComponentRef Id="StartShortcut"/><ComponentRef Id="DesktopShortcut"/>
+  </Feature>
+ </Product>
+</Wix>
+
+
