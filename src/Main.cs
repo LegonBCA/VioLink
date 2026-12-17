@@ -69,6 +69,7 @@ namespace VioLink {
             app=a; testing=test; prefs=new Preferences(directory); selected=prefs.Last;
             artworkDirectory=System.IO.Path.Combine(directory,"images");
             using(var stream=Open("Main.xaml"))window=(Window)XamlReader.Load(stream);
+            Native.UseWorkAreaForMaximize(window);
             window.Icon=Icon();
             window.Width=Math.Min(window.Width,SystemParameters.WorkArea.Width);
             window.Height=Math.Min(window.Height,SystemParameters.WorkArea.Height);
