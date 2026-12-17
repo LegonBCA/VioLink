@@ -2,10 +2,47 @@ using System;
 using System.Globalization;
 using System.Runtime.InteropServices;
 using Microsoft.Win32.SafeHandles;
+using System.Windows;
+using System.Windows.Interop;
 
 namespace VioLink {
     // Las operaciones de conexión nunca eliminan la vinculación.
     static class Native {
+        const int WM_GETMINMAXINFO=0x0024;
+        const uint MONITOR_DEFAULTTONEAREST=2;
+        [StructLayout(LayoutKind.Sequential)] struct NativePoint { public int X,Y; }
+        [StructLayout(LayoutKind.Sequential)] struct NativeRect { public int Left,Top,Right,Bottom; }
+        [StructLayout(LayoutKind.Sequential)] struct MinMaxInfo {
+            public NativePoint Reserved,MaxSize,MaxPosition,MinTrackSize,MaxTrackSize;
+        }
+        [StructLayout(LayoutKind.Sequential,CharSet=CharSet.Auto)] struct MonitorInfo {
+            public int Size;
+            public NativeRect Monitor,Work;
+            public uint Flags;
+        }
+        [DllImport("user32.dll")] static extern IntPtr MonitorFromWindow(IntPtr hwnd,uint flags);
+        [DllImport("user32.dll",CharSet=CharSet.Auto)] static extern bool GetMonitorInfo(IntPtr monitor,ref MonitorInfo info);
+
+        // Las ventanas WPF sin borde pueden maximizarse detrás de la barra de tareas.
+        // Indica a Windows el rectángulo de trabajo del monitor para el tamaño maximizado.
+        internal static void UseWorkAreaForMaximize(Window window) {
+            window.SourceInitialized+=(sender,args)=>{
+                var source=HwndSource.FromHwnd(new WindowInteropHelper(window).Handle);
+                if(source==null)return;
+                source.AddHook((IntPtr hwnd,int message,IntPtr wParam,IntPtr lParam,ref bool handled)=>{
+                    if(message!=WM_GETMINMAXINFO || lParam==IntPtr.Zero)return IntPtr.Zero;
+                    var monitor=MonitorFromWindow(hwnd,MONITOR_DEFAULTTONEAREST);
+                    var info=new MonitorInfo {Size=Marshal.SizeOf(typeof(MonitorInfo))};
+                    if(monitor==IntPtr.Zero || !GetMonitorInfo(monitor,ref info))return IntPtr.Zero;
+                    var bounds=(MinMaxInfo)Marshal.PtrToStructure(lParam,typeof(MinMaxInfo));
+                    bounds.MaxPosition=new NativePoint {X=info.Work.Left-info.Monitor.Left,Y=info.Work.Top-info.Monitor.Top};
+                    bounds.MaxSize=new NativePoint {X=info.Work.Right-info.Work.Left,Y=info.Work.Bottom-info.Work.Top};
+                    Marshal.StructureToPtr(bounds,lParam,false);
+                    return IntPtr.Zero;
+                });
+            };
+        }
+
         [DllImport("bthprops.cpl")] static extern IntPtr BluetoothFindFirstRadio(ref int size, out IntPtr radio);
         [DllImport("bthprops.cpl")] static extern bool BluetoothFindNextRadio(IntPtr find, out IntPtr radio);
         [DllImport("bthprops.cpl")] static extern bool BluetoothFindRadioClose(IntPtr find);
